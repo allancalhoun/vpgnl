@@ -39,7 +39,8 @@ nav a[aria-current=page]{color:var(--orange);box-shadow:inset 0 -3px 0 var(--ora
 main{min-height:60vh}
 .langbox{order:2;align-self:flex-start;margin-top:8px;max-width:100%}
 .lang{display:flex;flex-wrap:wrap;border:2px solid #1f3d6b;border-radius:22px;overflow:hidden}
-.hdaffil{margin:7px 4px 0;font:600 14px/1.3 "Source Sans 3",sans-serif;color:#1f3d6b;text-align:center}
+.hdaffil{margin:7px 0 0;font:600 14px/1.25 "Source Sans 3",sans-serif;color:#1f3d6b;text-align:center;white-space:nowrap}
+.hdaffil.wrapit{white-space:normal}
 nav{order:3;width:100%}
 .lang button{font:700 14px "Source Sans 3",sans-serif;background:none;color:#1f3d6b;border:0;padding:6px 11px;min-height:40px;cursor:pointer;white-space:nowrap}
 @media(max-width:600px){.langbox{width:100%}.lang{width:100%;flex-wrap:nowrap;border-radius:18px}.lang button{flex:1 1 auto;font-size:12.5px;padding:5px 3px;min-height:40px}.lang .bh{display:none}}
@@ -900,9 +901,15 @@ const show=()=>{const h=location.hash.slice(1);const pg=PAGES.includes(h)?h:'hom
  if(h==='welcome')document.getElementById('welcome').scrollIntoView();else window.scrollTo(0,0);};
 addEventListener('hashchange',show);
 /* language */
+function fitAffil(){const box=document.querySelector('.lang'),p=document.querySelector('.hdaffil');if(!box||!p)return;
+ p.classList.remove('wrapit');p.style.fontSize='14px';p.style.marginLeft=p.style.marginRight='0';
+ const sp=p.querySelector('span.'+document.documentElement.lang)||p;const w=sp.getBoundingClientRect().width,t=box.getBoundingClientRect().width*1.04;
+ if(!w||!t)return;let f=14*t/w;if(f<13){p.classList.add('wrapit');p.style.fontSize='15px';return}f=Math.min(f,22);p.style.fontSize=f.toFixed(2)+'px';
+ const extra=(sp.getBoundingClientRect().width-box.getBoundingClientRect().width)/2;p.style.marginLeft=p.style.marginRight=(-Math.max(0,extra)).toFixed(1)+'px'}
+addEventListener('resize',fitAffil);addEventListener('load',fitAffil);if(document.fonts)document.fonts.ready.then(fitAffil);
 const setLang=l=>{document.documentElement.className=l;document.documentElement.lang=l;
  for(const k of ['nl','en','es','tl','id'])document.getElementById('b-'+k).setAttribute('aria-pressed',l===k);
- try{localStorage.setItem('vpg-lang',l)}catch(e){};render();if(typeof progRender==='function')progRender();if(typeof eRender==='function')eRender();if(typeof show==='function')show()};
+ try{localStorage.setItem('vpg-lang',l)}catch(e){};render();if(typeof progRender==='function')progRender();if(typeof eRender==='function')eRender();if(typeof show==='function')show();fitAffil()};
 document.getElementById('b-en').onclick=()=>setLang('en');
 document.getElementById('b-nl').onclick=()=>setLang('nl');
 document.getElementById('b-es').onclick=()=>setLang('es');
