@@ -37,10 +37,12 @@ nav a:hover{background:#eef4fa}
 nav a[aria-current=page]{color:var(--orange);box-shadow:inset 0 -3px 0 var(--orange);border-radius:8px 8px 0 0}
 [data-page]:not(.on){display:none!important}
 main{min-height:60vh}
-.lang{display:flex;flex-wrap:wrap;border:2px solid #1f3d6b;border-radius:22px;overflow:hidden;order:2;align-self:flex-start;margin-top:8px}
+.langbox{order:2;align-self:flex-start;margin-top:8px;max-width:100%}
+.lang{display:flex;flex-wrap:wrap;border:2px solid #1f3d6b;border-radius:22px;overflow:hidden}
+.hdaffil{margin:7px 4px 0;font:600 14px/1.3 "Source Sans 3",sans-serif;color:#1f3d6b;text-align:center}
 nav{order:3;width:100%}
 .lang button{font:700 14px "Source Sans 3",sans-serif;background:none;color:#1f3d6b;border:0;padding:6px 11px;min-height:40px;cursor:pointer;white-space:nowrap}
-@media(max-width:600px){.lang{width:100%;flex-wrap:nowrap;border-radius:18px}.lang button{flex:1 1 auto;font-size:12.5px;padding:5px 3px;min-height:40px}.lang .bh{display:none}}
+@media(max-width:600px){.langbox{width:100%}.lang{width:100%;flex-wrap:nowrap;border-radius:18px}.lang button{flex:1 1 auto;font-size:12.5px;padding:5px 3px;min-height:40px}.lang .bh{display:none}}
 .lang button[aria-pressed=true]{background:var(--orange);color:#fff}
 @media(max-width:860px){nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:8px}nav a{flex:none}}
 </style>
@@ -56,8 +58,11 @@ nav{order:3;width:100%}
    <a href="#calendar" data-nav="calendar"><span class="nl">Agenda</span><span class="en">Calendar</span><span class="es">Calendario</span><span class="tl">Kalendaryo</span><span class="id">Kalender</span></a>
    <a href="#contact" data-nav="contact"><span class="nl">Contact</span><span class="en">Contact</span><span class="es">Contacto</span><span class="tl">Kontak</span><span class="id">Kontak</span></a>
   </nav>
+  <div class="langbox">
   <div class="lang" role="group" aria-label="Taal / Language / Idioma / Wika / Bahasa">
    <button id="b-nl" aria-pressed="true" lang="nl">Nederlands</button><button id="b-en" aria-pressed="false" lang="en">English</button><button id="b-es" aria-pressed="false" lang="es">Español</button><button id="b-tl" aria-pressed="false" lang="tl">Tagalog</button><button id="b-id" aria-pressed="false" lang="id"><span class="bh">Bahasa </span>Indonesia</button>
+  </div>
+  <p class="hdaffil"><span class="nl">Aangesloten bij de United Pentecostal Church International</span><span class="en">Affiliated with the United Pentecostal Church International</span><span class="es">Afiliada a la United Pentecostal Church International</span><span class="tl">Kaanib ng United Pentecostal Church International</span><span class="id">Berafiliasi dengan United Pentecostal Church International</span></p>
   </div>
  </div>
 </header>
@@ -87,7 +92,6 @@ nav{order:3;width:100%}
   <div>
    <p class="kicker"><span class="nl">Welkom</span><span class="en">Welcome</span><span class="es">Bienvenidos</span><span class="tl">Maligayang Pagdating</span><span class="id">Selamat Datang</span></p>
    <h1><span class="nl">Hoop en herstel brengen aan de hongerige harten van ons land.</span><span class="en">Bringing hope and healing to the hungry hearts of our nation.</span><span class="es">Llevando esperanza y sanidad a los corazones hambrientos de nuestra nación.</span><span class="tl">Nagdadala ng pag-asa at kagalingan sa mga nagugutom na puso ng aming bansa.</span><span class="id">Membawa harapan dan pemulihan bagi hati yang lapar di bangsa kami.</span></h1>
-   <p class="affil"><span class="nl">Aangesloten bij de United Pentecostal Church International</span><span class="en">Affiliated with the United Pentecostal Church International</span><span class="es">Afiliada a la United Pentecostal Church International</span><span class="tl">Kaanib ng United Pentecostal Church International</span><span class="id">Berafiliasi dengan United Pentecostal Church International</span></p>
    <a class="btn" href="#locate"><span class="nl">Vind een kerk</span><span class="en">Find a Church</span><span class="es">Buscar una iglesia</span><span class="tl">Maghanap ng Simbahan</span><span class="id">Cari Gereja</span></a><a class="btn ghost" href="#welcome"><span class="nl">Lees ons welkom</span><span class="en">Read our welcome</span><span class="es">Lea nuestra bienvenida</span><span class="tl">Basahin ang aming pagbati</span><span class="id">Baca kata sambutan kami</span></a>
   </div>
  </div>
