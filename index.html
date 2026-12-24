@@ -916,7 +916,9 @@ document.getElementById('b-es').onclick=()=>setLang('es');
 document.getElementById('b-tl').onclick=()=>setLang('tl');
 document.getElementById('b-id').onclick=()=>setLang('id');
 let saved=null;try{saved=localStorage.getItem('vpg-lang')}catch(e){}
-setLang(['nl','en','es','tl','id'].includes(saved)?saved:'nl');
+const fromBrowser=()=>{for(const x of (navigator.languages||[navigator.language||''])){const c=(x||'').toLowerCase();
+ if(c.startsWith('nl'))return 'nl';if(c.startsWith('en'))return 'en';if(c.startsWith('es'))return 'es';if(c.startsWith('tl')||c.startsWith('fil'))return 'tl';if(c.startsWith('id')||c.startsWith('in'))return 'id'}return 'nl'};
+setLang(['nl','en','es','tl','id'].includes(saved)?saved:fromBrowser());
 
 /* form: opens an email to Allan */
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
